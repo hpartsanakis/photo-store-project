@@ -1,16 +1,44 @@
 [
   {
     "id": 1,
-    "title": "Mountain Light",
+    "title": "Mountain Silence",
     "category": "nature",
     "price": 120,
-    "image": "images/mountain-light.jpg"
+    "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
   },
   {
     "id": 2,
-    "title": "City Nights",
+    "title": "Forest Mood",
+    "category": "nature",
+    "price": 110,
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": 3,
+    "title": "City Lights",
     "category": "city",
     "price": 95,
-    "image": "images/city-nights.jpg"
+    "image": "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": 4,
+    "title": "Urban Geometry",
+    "category": "city",
+    "price": 130,
+    "image": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": 5,
+    "title": "Ocean Dream",
+    "category": "sea",
+    "price": 140,
+    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+  },
+  {
+    "id": 6,
+    "title": "Blue Horizon",
+    "category": "sea",
+    "price": 125,
+    "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"
   }
 ]
