@@ -776,3 +776,14 @@ ul {
     align-items: flex-start;
   }
 }
+
+.form-intro {
+  color: #5c5c5c;
+  margin-bottom: 1.25rem;
+}
+
+.form-status {
+  margin-top: 1rem;
+  color: #444;
+  font-size: 0.95rem;
+}

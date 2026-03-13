@@ -69,7 +69,7 @@ function setupFilters() {
       }
 
       const filteredPhotos = allPhotos.filter(
-        (photo) => photo.category === selectedFilter
+        (photo) => photo.category === selectedFilter,
       );
 
       renderGallery(filteredPhotos);
@@ -138,7 +138,9 @@ function renderPhotoDetail(photo) {
         </div>
 
         <div class="photo-detail-actions">
-          <a href="contact.html" class="btn btn-primary">Print anfragen</a>
+          <a href="contact.html?photo=${encodeURIComponent(photo.title)}" class="btn btn-primary">
+  Print anfragen
+</a>
           <a href="gallery.html" class="btn btn-secondary">Zurück zur Galerie</a>
         </div>
       </div>
@@ -160,6 +162,43 @@ function formatCategory(category) {
   }
 }
 
+/* ---------------- CONTACT FORM ---------------- */
+function setupContactForm() {
+  const contactForm = document.querySelector("#contactForm");
+  const subjectInput = document.querySelector("#subject");
+  const messageInput = document.querySelector("#message");
+  const formStatus = document.querySelector("#formStatus");
+
+  if (!contactForm || !subjectInput || !messageInput) return;
+
+  const params = new URLSearchParams(window.location.search);
+  const selectedPhoto = params.get("photo");
+
+  if (selectedPhoto) {
+    subjectInput.value = `Print-Anfrage: ${selectedPhoto}`;
+    messageInput.value =
+      `Hallo,\n\nich interessiere mich für den Print "${selectedPhoto}". Bitte senden Sie mir weitere Informationen zu verfügbaren Größen, Materialien und Versand.\n`;
+  }
+
+  contactForm.addEventListener("submit", (event) => {
+    event.preventDefault();
+
+    if (formStatus) {
+      formStatus.textContent =
+        "Danke! Das Formular ist aktuell eine Demo-Ansicht. Im nächsten Schritt verbinden wir es mit einem echten Versanddienst.";
+    }
+
+    contactForm.reset();
+
+    if (selectedPhoto) {
+      subjectInput.value = `Print-Anfrage: ${selectedPhoto}`;
+      messageInput.value =
+        `Hallo,\n\nich interessiere mich für den Print "${selectedPhoto}". Bitte senden Sie mir weitere Informationen zu verfügbaren Größen, Materialien und Versand.\n`;
+    }
+  });
+}
+
 /* ---------------- INIT ---------------- */
 loadGalleryPage();
 loadPhotoDetailPage();
+setupContactForm();

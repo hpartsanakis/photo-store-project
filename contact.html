@@ -1,146 +1,136 @@
 <!DOCTYPE html>
 <html lang="de">
-  <head>
+
+<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Photo Store | Kontakt</title>
-    <meta
-      name="description"
-      content="Kontaktseite für Anfragen und Bestellungen."
-    />
+    <meta name="description" content="Kontaktseite für Anfragen und Bestellungen." />
     <link rel="stylesheet" href="css/style.css" />
     <script src="js/script.js" defer></script>
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <a href="index.html" class="logo">Theo Photography</a>
+</head>
 
-        <nav class="site-nav">
-          <ul class="nav-list">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="gallery.html">Galerie</a></li>
-            <li><a href="about.html">Über mich</a></li>
-            <li><a href="contact.html" class="active">Kontakt</a></li>
-          </ul>
-        </nav>
-      </div>
+<body>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="index.html" class="logo">Theo Photography</a>
+
+            <nav class="site-nav">
+                <ul class="nav-list">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="about.html">Über mich</a></li>
+                    <li><a href="contact.html" class="active">Kontakt</a></li>
+                </ul>
+            </nav>
+        </div>
     </header>
 
     <main>
-      <section class="page-hero">
-        <div class="container">
-          <p class="eyebrow">Kontakt</p>
-          <h1>Anfragen für Prints, Projekte und Kooperationen</h1>
-          <p>
-            Nutze das Formular für Print-Anfragen, individuelle Wünsche oder
-            allgemeine Rückfragen.
-          </p>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="container contact-grid">
-          <div class="contact-info-box">
-            <h2>Kontaktinformationen</h2>
-            <p>
-              Ich freue mich über Nachrichten zu Print-Bestellungen,
-              Lizenzanfragen oder kreativen Kooperationen.
-            </p>
-
-            <div class="contact-info-list">
-              <div class="contact-info-item">
-                <h3>Email</h3>
-                <p>info@theophotography.de</p>
-              </div>
-
-              <div class="contact-info-item">
-                <h3>Instagram</h3>
-                <p>@theophotography</p>
-              </div>
-
-              <div class="contact-info-item">
-                <h3>Antwortzeit</h3>
-                <p>In der Regel innerhalb von 1–2 Werktagen</p>
-              </div>
+        <section class="page-hero">
+            <div class="container">
+                <p class="eyebrow">Kontakt</p>
+                <h1>Anfragen für Prints, Projekte und Kooperationen</h1>
+                <p>
+                    Nutze das Formular für Print-Anfragen, individuelle Wünsche oder
+                    allgemeine Rückfragen.
+                </p>
             </div>
-          </div>
+        </section>
 
-          <div class="contact-form-box">
-            <h2>Nachricht senden</h2>
+        <section class="section">
+            <div class="container contact-grid">
+                <div class="contact-info-box">
+                    <h2>Kontaktinformationen</h2>
+                    <p>
+                        Ich freue mich über Nachrichten zu Print-Bestellungen,
+                        Lizenzanfragen oder kreativen Kooperationen.
+                    </p>
 
-            <form class="contact-form">
-              <div class="form-row">
-                <div class="form-group">
-                  <label for="name">Name</label>
-                  <input type="text" id="name" name="name" placeholder="Dein Name" />
+                    <div class="contact-info-list">
+                        <div class="contact-info-item">
+                            <h3>Email</h3>
+                            <p>info@theophotography.de</p>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <h3>Instagram</h3>
+                            <p>@theophotography</p>
+                        </div>
+
+                        <div class="contact-info-item">
+                            <h3>Antwortzeit</h3>
+                            <p>In der Regel innerhalb von 1–2 Werktagen</p>
+                        </div>
+                    </div>
                 </div>
+                
+                <div class="contact-form-box">
+                    <h2>Nachricht senden</h2>
+                    <p class="form-intro">
+                        Nutze das Formular für Print-Anfragen, Projekte oder allgemeine Fragen.
+                    </p>
 
-                <div class="form-group">
-                  <label for="email">E-Mail</label>
-                  <input
-                    type="email"
-                    id="email"
-                    name="email"
-                    placeholder="deine@email.de"
-                  />
+                    <form class="contact-form" id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="name">Name</label>
+                                <input type="text" id="name" name="name" placeholder="Dein Name" />
+                            </div>
+
+                            <div class="form-group">
+                                <label for="email">E-Mail</label>
+                                <input type="email" id="email" name="email" placeholder="deine@email.de" />
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="subject">Betreff</label>
+                            <input type="text" id="subject" name="subject" placeholder="z. B. Print-Anfrage" />
+                        </div>
+
+                        <div class="form-group">
+                            <label for="message">Nachricht</label>
+                            <textarea id="message" name="message" rows="6"
+                                placeholder="Schreibe hier deine Nachricht..."></textarea>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">Nachricht senden</button>
+                        <p id="formStatus" class="form-status"></p>
+                    </form>
                 </div>
-              </div>
-
-              <div class="form-group">
-                <label for="subject">Betreff</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  placeholder="z. B. Print-Anfrage"
-                />
-              </div>
-
-              <div class="form-group">
-                <label for="message">Nachricht</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="6"
-                  placeholder="Schreibe hier deine Nachricht..."
-                ></textarea>
-              </div>
-
-              <button type="submit" class="btn btn-primary">Nachricht senden</button>
-            </form>
-          </div>
-        </div>
-      </section>
+            </div>
+        </section>
     </main>
 
     <footer class="site-footer">
-      <div class="container footer-grid">
-        <div>
-          <h3 class="footer-title">Theocharis Photography</h3>
-          <p>Fine Art Prints & ausgewählte Fotografie.</p>
+        <div class="container footer-grid">
+            <div>
+                <h3 class="footer-title">Theocharis Photography</h3>
+                <p>Fine Art Prints & ausgewählte Fotografie.</p>
+            </div>
+
+            <div>
+                <h4 class="footer-subtitle">Navigation</h4>
+                <ul class="footer-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="gallery.html">Galerie</a></li>
+                    <li><a href="about.html">Über mich</a></li>
+                    <li><a href="contact.html">Kontakt</a></li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="footer-subtitle">Kontakt</h4>
+                <p>Email: info@theophotography.de</p>
+                <p>Instagram: @theophotography</p>
+            </div>
         </div>
 
-        <div>
-          <h4 class="footer-subtitle">Navigation</h4>
-          <ul class="footer-links">
-            <li><a href="index.html">Home</a></li>
-            <li><a href="gallery.html">Galerie</a></li>
-            <li><a href="about.html">Über mich</a></li>
-            <li><a href="contact.html">Kontakt</a></li>
-          </ul>
+        <div class="container footer-bottom">
+            <p>&copy; 2026 Th.Partsanakis Photography. Alle Rechte vorbehalten.</p>
         </div>
-
-        <div>
-          <h4 class="footer-subtitle">Kontakt</h4>
-          <p>Email: info@theophotography.de</p>
-          <p>Instagram: @theophotography</p>
-        </div>
-      </div>
-
-      <div class="container footer-bottom">
-        <p>&copy; 2026 Th.Partsanakis Photography. Alle Rechte vorbehalten.</p>
-      </div>
     </footer>
-  </body>
+</body>
+
 </html>
