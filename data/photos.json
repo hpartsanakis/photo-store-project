@@ -4,41 +4,47 @@
     "title": "Mountain Silence",
     "category": "nature",
     "price": 120,
-    "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80"
+    "image": "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80",
+    "description": "Eine ruhige Landschaftsaufnahme mit Fokus auf Licht, Weite und natürlicher Atmosphäre."
   },
   {
     "id": 2,
     "title": "Forest Mood",
     "category": "nature",
     "price": 110,
-    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80"
+    "image": "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=900&q=80",
+    "description": "Ein stiller Moment im Wald, eingefangen mit einer weichen und zeitlosen Bildsprache."
   },
   {
     "id": 3,
     "title": "City Lights",
     "category": "city",
     "price": 95,
-    "image": "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80"
+    "image": "https://images.unsplash.com/photo-1494526585095-c41746248156?auto=format&fit=crop&w=900&q=80",
+    "description": "Urbane Fotografie mit moderner Stimmung, klaren Linien und leuchtenden Kontrasten."
   },
   {
     "id": 4,
     "title": "Urban Geometry",
     "category": "city",
     "price": 130,
-    "image": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80"
+    "image": "https://images.unsplash.com/photo-1477959858617-67f85cf4f1df?auto=format&fit=crop&w=900&q=80",
+    "description": "Architektonische Strukturen und grafische Formen in einer modernen Stadtkomposition."
   },
   {
     "id": 5,
     "title": "Ocean Dream",
     "category": "sea",
     "price": 140,
-    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80"
+    "image": "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=900&q=80",
+    "description": "Eine offene Küstenlandschaft mit ruhiger Farbwelt und weitem Horizont."
   },
   {
     "id": 6,
     "title": "Blue Horizon",
     "category": "sea",
     "price": 125,
-    "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80"
+    "image": "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?auto=format&fit=crop&w=900&q=80",
+    "description": "Minimalistische Meeresfotografie mit Fokus auf Licht, Tiefe und stiller Atmosphäre."
   }
 ]

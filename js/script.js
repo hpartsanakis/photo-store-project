@@ -1,17 +1,21 @@
 const galleryGrid = document.querySelector("#galleryGrid");
 const filterButtons = document.querySelectorAll(".filter-btn");
+const photoDetail = document.querySelector("#photoDetail");
 
 let allPhotos = [];
-let currentFilter = "all";
 
-async function loadPhotos() {
+async function getPhotos() {
+  const response = await fetch("data/photos.json");
+  const photos = await response.json();
+  return photos;
+}
+
+/* ---------------- GALLERY ---------------- */
+async function loadGalleryPage() {
   if (!galleryGrid) return;
 
   try {
-    const response = await fetch("data/photos.json");
-    const photos = await response.json();
-
-    allPhotos = photos;
+    allPhotos = await getPhotos();
     renderGallery(allPhotos);
     setupFilters();
   } catch (error) {
@@ -33,17 +37,19 @@ function renderGallery(photos) {
     .map((photo) => {
       return `
         <article class="gallery-card">
-          <div class="gallery-card-image">
-            <img src="${photo.image}" alt="${photo.title}" />
-          </div>
-          <div class="gallery-card-content">
-            <p class="gallery-category">${formatCategory(photo.category)}</p>
-            <h3>${photo.title}</h3>
-            <div class="gallery-card-bottom">
-              <span class="price">${photo.price} €</span>
-              <a href="contact.html" class="btn btn-small">Anfragen</a>
+          <a href="photo.html?id=${photo.id}" class="gallery-card-link">
+            <div class="gallery-card-image">
+              <img src="${photo.image}" alt="${photo.title}" />
             </div>
-          </div>
+            <div class="gallery-card-content">
+              <p class="gallery-category">${formatCategory(photo.category)}</p>
+              <h3>${photo.title}</h3>
+              <div class="gallery-card-bottom">
+                <span class="price">${photo.price} €</span>
+                <span class="btn btn-small">Details</span>
+              </div>
+            </div>
+          </a>
         </article>
       `;
     })
@@ -54,7 +60,6 @@ function setupFilters() {
   filterButtons.forEach((button) => {
     button.addEventListener("click", () => {
       const selectedFilter = button.dataset.filter;
-      currentFilter = selectedFilter;
 
       updateActiveButton(selectedFilter);
 
@@ -78,6 +83,70 @@ function updateActiveButton(selectedFilter) {
   });
 }
 
+/* ---------------- PHOTO DETAIL ---------------- */
+async function loadPhotoDetailPage() {
+  if (!photoDetail) return;
+
+  try {
+    const photos = await getPhotos();
+    const params = new URLSearchParams(window.location.search);
+    const photoId = Number(params.get("id"));
+
+    const selectedPhoto = photos.find((photo) => photo.id === photoId);
+
+    if (!selectedPhoto) {
+      photoDetail.innerHTML = `
+        <div class="photo-not-found">
+          <h2>Foto nicht gefunden</h2>
+          <p>Das angeforderte Bild existiert nicht oder konnte nicht geladen werden.</p>
+          <a href="gallery.html" class="btn btn-primary">Zur Galerie zurück</a>
+        </div>
+      `;
+      return;
+    }
+
+    renderPhotoDetail(selectedPhoto);
+  } catch (error) {
+    photoDetail.innerHTML =
+      "<p>Fehler beim Laden der Fotodetails. Bitte später erneut versuchen.</p>";
+    console.error("Photo detail loading error:", error);
+  }
+}
+
+function renderPhotoDetail(photo) {
+  photoDetail.innerHTML = `
+    <article class="photo-detail-card">
+      <div class="photo-detail-image">
+        <img src="${photo.image}" alt="${photo.title}" />
+      </div>
+
+      <div class="photo-detail-content">
+        <p class="gallery-category">${formatCategory(photo.category)}</p>
+        <h2>${photo.title}</h2>
+        <p class="photo-detail-description">${photo.description}</p>
+
+        <div class="photo-detail-meta">
+          <div class="photo-meta-box">
+            <span class="photo-meta-label">Preis</span>
+            <strong>${photo.price} €</strong>
+          </div>
+
+          <div class="photo-meta-box">
+            <span class="photo-meta-label">Format</span>
+            <strong>Fine Art Print</strong>
+          </div>
+        </div>
+
+        <div class="photo-detail-actions">
+          <a href="contact.html" class="btn btn-primary">Print anfragen</a>
+          <a href="gallery.html" class="btn btn-secondary">Zurück zur Galerie</a>
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+/* ---------------- HELPERS ---------------- */
 function formatCategory(category) {
   switch (category) {
     case "nature":
@@ -91,4 +160,6 @@ function formatCategory(category) {
   }
 }
 
-loadPhotos();
+/* ---------------- INIT ---------------- */
+loadGalleryPage();
+loadPhotoDetailPage();
