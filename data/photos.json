@@ -1,0 +1,16 @@
+[
+  {
+    "id": 1,
+    "title": "Mountain Light",
+    "category": "nature",
+    "price": 120,
+    "image": "images/mountain-light.jpg"
+  },
+  {
+    "id": 2,
+    "title": "City Nights",
+    "category": "city",
+    "price": 95,
+    "image": "images/city-nights.jpg"
+  }
+]
